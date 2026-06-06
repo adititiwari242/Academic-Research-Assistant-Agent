@@ -1,0 +1,17 @@
+tasks:
+  - name: information_collection_task
+    assigned_agent: research_agent
+    description: "Collect recent, relevant, and reliable information on the topic: {topic}."
+    expected_output: "A structured collection of key facts, insights, and references from credible sources."
+
+  - name: report_generation_task
+    assigned_agent: summarization_agent
+    depends_on: information_collection_task
+    description: "Analyze the collected information and generate a concise academic report."
+    expected_output: "A well-structured summary highlighting the major findings and insights."
+
+  - name: information_verification_task
+    assigned_agent: fact_checker_agent
+    depends_on: report_generation_task
+    description: "Verify the accuracy and reliability of the generated report and identify any unsupported claims."
+    expected_output: "A validated report with corrections and supporting references where applicable."
